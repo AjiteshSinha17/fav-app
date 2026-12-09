@@ -38,3 +38,14 @@ flutter run
 - Run `flutter analyze` and `flutter test` before proposing code changes.
 
 The checklist describes recommended verification, not recorded test results.
+
+## State transition regression scenarios
+
+| Action sequence | Expected behavior to verify |
+| --- | --- |
+| Load items, search with mixed case | Matching names are shown regardless of capitalization. |
+| Search for an absent name, clear search | Empty results are replaced by the full list. |
+| Mark an item favorite, switch to Favorites | The selected item appears in the filtered list. |
+| Remove a favorite while viewing Favorites | The item disappears from that view without deleting it from the full list. |
+
+These are manual regression scenarios, not executed test results. Record discrepancies before changing notifier logic.
