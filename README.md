@@ -49,3 +49,7 @@ The checklist describes recommended verification, not recorded test results.
 | Remove a favorite while viewing Favorites | The item disappears from that view without deleting it from the full list. |
 
 These are manual regression scenarios, not executed test results. Record discrepancies before changing notifier logic.
+
+## State invariants for code review
+
+When reviewing notifier changes, check that filtering does not mutate the underlying full list, favorite changes are reflected in the currently displayed results, and clearing a search restores the appropriate results for the active filter. Treat these as intended invariants to verify, not guarantees about the current implementation. Include a combined search-and-favorite scenario in regression reviews because testing each interaction separately can miss inconsistent derived state.
