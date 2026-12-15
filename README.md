@@ -53,3 +53,7 @@ These are manual regression scenarios, not executed test results. Record discrep
 ## State invariants for code review
 
 When reviewing notifier changes, check that filtering does not mutate the underlying full list, favorite changes are reflected in the currently displayed results, and clearing a search restores the appropriate results for the active filter. Treat these as intended invariants to verify, not guarantees about the current implementation. Include a combined search-and-favorite scenario in regression reviews because testing each interaction separately can miss inconsistent derived state.
+
+## Sample data reset behavior
+
+`HomeScreen` calls `addItems` from the floating action button. In `FavNotifier`, this method ignores its input list and replaces both lists with nine hard-coded items, restoring their initial favorite flags and clearing the provider search value. The search text field has no controller tied to that reset, so visible query text may remain while results reset. To review this behavior, load items, toggle MacBook Pro as a favorite, enter a search query, then press the add button again. Decide whether the button should explicitly reset sample data or preserve edits before changing implementation. These observations are from source inspection; the interaction has not been executed.
