@@ -57,3 +57,7 @@ When reviewing notifier changes, check that filtering does not mutate the underl
 ## Sample data reset behavior
 
 `HomeScreen` calls `addItems` from the floating action button. In `FavNotifier`, this method ignores its input list and replaces both lists with nine hard-coded items, restoring their initial favorite flags and clearing the provider search value. The search text field has no controller tied to that reset, so visible query text may remain while results reset. To review this behavior, load items, toggle MacBook Pro as a favorite, enter a search query, then press the add button again. Decide whether the button should explicitly reset sample data or preserve edits before changing implementation. These observations are from source inspection; the interaction has not been executed.
+
+## Widget lifecycle review
+
+When adding asynchronous item loading in the future, verify that leaving the screen before loading completes does not trigger UI updates on a disposed widget. Keep loading and error state explicit in the provider, and distinguish an empty result from a failed request. This is a proposed extension, not existing functionality.
