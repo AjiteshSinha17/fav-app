@@ -12,14 +12,14 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('Counter App') ,
        
       actions: [
-        PopupMenuButton(
+        PopupMenuButton<String>(
          
           itemBuilder: (context) => [
-            const PopupMenuItem(
+            const PopupMenuItem<String>(
               value: 'all',
               child: Text('All Items'),
             ),
-            const PopupMenuItem(
+            const PopupMenuItem<String>(
               value: 'favorites',
               child: Text('Favorites'),
             ),
